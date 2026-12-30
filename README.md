@@ -25,7 +25,7 @@ Time each scene to the explanation. Study the original films and their source, t
 
 1. Choose a **Prompt** link in the table below. The previews link to the [upstream gallery](https://vincentwei1021.github.io/mg-styles-15/), which hosts the reference films and their original prompts. Get the adapted prompts from [this fork](prompts/).
 2. Send the code block with the question, audience, scope, and any existing narration or script. Allow time for viewers to see each result.
-3. To compare Flat Vector and Shape Morph, try the same 400-share order in both prompts. Reuse the voice track and trade data. Compare how the moving discs and the changing contour show the remaining quantity.
+3. Match the pace to the reasoning. Let viewers locate a new object before it changes. Keep intermediate steps visible during a derivation, align comparisons, and shorten familiar repetitions. When comparing styles, use the same explanation and narration.
 4. When using `harness/render.mjs`, set `window.DEMO.duration` or `--duration` in seconds for each scene and supply the full audio mix. Check clarity and motion with [rubric.md](rubric.md).
 
 ## Reference films and source

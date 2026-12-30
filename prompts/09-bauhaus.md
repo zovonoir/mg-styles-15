@@ -6,9 +6,9 @@
 
 ## 怎么用
 
-1. 复制整段提示词，附上本次要讲的问题、受众和制作范围。有讲稿或录音时一并提供。
+1. 复制整段提示词，附上本次的主题、受众基础、讲解目标和制作范围。有讲稿或录音时一并提供。
 2. 从对应的 demos 目录选取关键动作作参考。用旁白和演示所需的停顿确定时长，示例帧数按输出帧率换算。
-3. 用 [rubric.md](../rubric.md) 检查讲解与动效。对比两种风格时共用讲稿、音轨和数据。
+3. 用 [rubric.md](../rubric.md) 检查讲解与动效。对比风格时共用讲稿和旁白。
 
 ## 提示词
 
@@ -16,7 +16,7 @@
 Direct and implement a narrated explainer in the style below. Use the supplied subject, audience and scope.
 Use the reference repository https://github.com/zovonoir/mg-styles-15
 Study the motion in demos/09-bauhaus/ and its cues.json where available. Adapt the technique to the lesson.
-Preserve the reference’s local action timing. Add viewing pauses between actions while keeping each movement crisp.
+Adapt the reference’s movement to the concept. Time each viewing pause independently of the animation.
 
 # Style
 几何构成 / 包豪斯 Geometric / Bauhaus Motion
@@ -43,13 +43,16 @@ HTML: SVG/Canvas + GSAP on a strict modular grid, movement cues anchored to narr
 生成式变体：Processing/p5.js 用三角函数相位差批量驱动几何阵列（国内动态海报圈主流做法）
 
 # How to work
-1. State the question and what the viewer can explain at the end. Introduce unfamiliar terms before using them.
-   Break the explanation into observable steps. Carry objects, colours, units and spatial relationships across cuts.
-2. Use the supplied voice track or prepare natural narration in the requested language. Measure the actual phrases.
-   Use one cue sheet for speech, focus, movement, state changes, sound and optional subtitles. Let difficult steps breathe.
+1. Build the explanation from the supplied topic, audience knowledge and learning goal. Use the demo as a motion
+   reference only. Identify prerequisites and introduce each unfamiliar term or symbol where its meaning is visible.
+   State assumptions that affect the conclusion. Distinguish measurements from models and illustrative motion.
+2. Choose the pace for each reasoning step. Give viewers time to locate a new object before it changes. In a derivation,
+   keep the previous relation visible as the next one appears. For comparisons, align scales and preserve a reference.
+   Compress familiar repetitions. Slow down at exceptions and let the result register before shifting focus.
+3. Use the supplied voice track or prepare natural narration in the requested language. Measure the actual phrases.
+   Use one cue sheet for speech, focus, actions, state changes, sound and subtitles. Guide the eye before a change.
+   Keep one main focus at a time. Update values at the event and hold the result. Keep labels local.
    Set window.DEMO.duration or --duration explicitly when using harness/render.mjs. Include the final hold and audio tail.
-3. Design each key action from anticipation through contact to settling. Guide the eye before the change, keep one primary
-   action in focus, and hold the result. Update data at the event. Keep on-screen text local and brief.
 4. Inspect key poses and a low-resolution motion preview. Compare spacing, arcs, secondary motion, follow-through,
    silhouette and transitions with the reference. Refine the in-between frames as carefully as the endpoints.
    Inspect the hardest move side by side with its reference at preparation, peak speed, contact and rest.
