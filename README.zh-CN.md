@@ -1,12 +1,10 @@
 <div align="center">
 
-# 15 种 MG 动态设计风格
+# 15 种 MG 动效风格 · 讲解视频版
 
-**15 种 MG 动态设计风格，每种一支 10 秒成片，全部由 Claude Opus 5.5 写代码做出来。**<br>
-**Fifteen styles, one 10-second film each, all made by Claude Opus 5.5 writing code.**
+按旁白和演示安排时长。用原片和源码研究动作，用本仓库的提示词制作分章节的讲解视频。
 
-每支片都附风格说明、完整提示词和全部源码。<br>
-Every film comes with its style notes, its full prompt and its complete source.
+[03 · 扁平矢量动画](prompts/01-flat-vector.md) · [06 · 形变动画](prompts/08-morph.md) · [评审标准](rubric.md) · [风格模板](template.md)
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20%E6%94%AF%E6%8C%81%E4%BD%9C%E8%80%85-16803C?style=for-the-badge" alt="☕ 支持作者" height="32"></a>
 
@@ -16,26 +14,23 @@ Every film comes with its style notes, its full prompt and its complete source.
 
 [English](README.md) | **简体中文**
 
-![films](https://img.shields.io/badge/films-15-ff8a3d) ![length](https://img.shields.io/badge/length-10%20s%20each-555) ![made with](https://img.shields.io/badge/made%20with-Claude%20Opus%205.5-d97757) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-2ea44f)](https://vincentwei1021.github.io/mg-styles-15/?lang=zh) <a href="#wechat-community"><img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?style=flat&amp;logo=wechat&amp;logoColor=white" alt="微信群" height="20"></a>
+![films](https://img.shields.io/badge/films-15-ff8a3d) ![made with](https://img.shields.io/badge/made%20with-Claude%20Opus%205.5-d97757) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-2ea44f)](https://vincentwei1021.github.io/mg-styles-15/?lang=zh) <a href="#wechat-community"><img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?style=flat&amp;logo=wechat&amp;logoColor=white" alt="微信群" height="20"></a>
 
 </div>
 
 > **English readers: see [README.md](README.md) for the full English guide.**<br>
 > 中文用户：往下看就是完整的中文说明。
 
-## 这是什么
+## 怎么使用
 
-15 支 10 秒的动态设计短片，每支一种风格，从逐帧手绘到 9:16 竖屏综艺花字。每一支都是 Claude Opus 5.5 按提示词写代码做出来的：画面、动画、配乐和音效都由代码生成。这个仓库把这些全部公开：可以看成片、读这支片怎么做的，也可以复制提示词，拿去做你自己的片子。
+1. 在下表选一种风格，点击「提示词」。封面和片名链接通向[上游作品展示页](https://vincentwei1021.github.io/mg-styles-15/?lang=zh)，那里展示原片和原始提示词。讲解版请用本仓库的 [prompts/](prompts/)。
+2. 复制提示词代码块，附上讲解问题、观众基础、制作范围、现有讲稿或录音。每个镜头按实际旁白和理解所需的停顿计时。
+3. 试做两种风格时，可用上方两个提示词里的同一笔 400 股买单。共用旁白与成交数据，比较圆片落位和轮廓形变如何表现剩余数量。
+4. 复用 `harness/render.mjs` 时，按场景显式设置 `window.DEMO.duration` 或 `--duration`（秒），并传入对应的完整混音。用 [rubric.md](rubric.md) 复查讲解和动作。
 
-- **不用生图、生视频模型**：画面就是代码，用的是 SVG、Canvas、WebGL 和 Three.js，3D 那支用 Blender。少数几支用了 CC0 或公有领域的照片。
-- **声音也是代码**：每支片的 `audio.py` 合成自己的配乐和音效，15 支配乐一共用到 103 个真实录制的乐器采样。
-- **全部公开**：15 种风格都有成片、风格说明、完整提示词和全部源码。
+## 原片与源码
 
-## 一支片怎么做出来
-
-<p align="center"><img src="docs/readme/flow-zh.webp" width="100%" alt="一支片怎么做出来：每种风格一段提示词；Claude 把片子写成网页，任意时刻都能画出那一帧；无头 Chrome 逐帧渲染；audio.py 在同一组时间点上合成配乐和音效；ffmpeg 合成正好 10 秒的 MP4；另一个 AI 按 rubric.md 评审，修改两轮"></p>
-
-每支片都是一个网页，给它一个时间点，它就画出那一帧（`window.renderAt(t)`）。渲染脚本用无头 Chrome 逐帧截图，再用 ffmpeg 把画面和音轨合在一起。只有 3D 那支例外：画面由 Blender 渲染，网页只负责叠上文字和颗粒。每支片都经过两轮评审和修改，AI 评委的终评在 7.57 到 8.21 分之间（满分 10 分）。
+[Vincentwei1021 的原项目](https://github.com/Vincentwei1021/mg-styles-15) 收录了 15 支由 Claude Opus 5.5 编码制作的参考片。下方原片采用 SVG、Canvas、WebGL、Three.js 或 Blender，配乐与音效由各自的 `audio.py` 合成。每个示例的时间表和音轨对应那支原片。讲解版提示词以旁白为主，强调动作细节、视线引导与可读性。
 
 ## 15 种风格
 
@@ -69,21 +64,7 @@ Every film comes with its style notes, its full prompt and its complete source.
 </tr>
 </table>
 
-在网页上，每种风格一节：成片、风格说明、这支片怎么做的；下面点一下就能展开完整提示词和全部源码。页面可以在中英文之间切换。
-
-[![展示页：逐帧手绘的成片和风格说明，下面展开的是提示词](docs/screenshot-zh.jpg)](https://vincentwei1021.github.io/mg-styles-15/?lang=zh)
-
-## 用提示词做一支
-
-1. 在一个空文件夹里打开能写代码、能执行命令的 AI 助手（例如 Claude Code）。本机需要 Node、Chrome 和 ffmpeg，3D 那种建议路线要用 Blender。
-2. 打开 `prompts/` 里任意一份，把「提示词」那段整段发给它。
-3. 想换成自己的内容：每份提示词里只有 `Creative seed` 是具体故事，把里面的故事、品牌名、文案、配色换成你的；也可以把 `Output` 改成竖屏 1080×1920 或改时长。`Signature features` 那段别删，它决定这种风格能不能被一眼认出来。
-4. 想做得更好：成片出来后，另开一个 AI 用 [rubric.md](rubric.md) 评审，把评审意见贴回去改一轮。原片就是「制作 → 评审 → 修改」改了两轮。
-5. 写一种新风格：照 [template.md](template.md) 填四段（输出规格、技术路线、创意种子、风格特征），其余通用部分照抄。
-
-想省事的话，可以让 AI 直接用这个仓库里的 `harness/render.mjs` 渲染、用 `lib/audio` 做配乐，不用从零搭。
-
-## 跑源码
+## 复现参考原片
 
 | 需要 | 用来 | 怎么装 |
 |---|---|---|
@@ -112,7 +93,7 @@ python3 -m http.server 8000                    # 预览：http://localhost:8000/
 |---|---|
 | `index.html`、`site/` | 展示页：每种风格的成片、风格说明、提示词和源码浏览，中英文可切换 |
 | `videos/` | 15 支成片和封面帧。8 支直接用原片码流；另外 7 支原片码率 37–100 Mb/s，网页播放太吃带宽，重新压成了 28 Mb/s 以内的 H.264 |
-| `prompts/` | 每种风格一份完整提示词，附用法 |
+| `prompts/` | 每种风格一份讲解版提示词，附用法 |
 | `demos/<名字>/` | 每支片的源码：画面代码（`index.html` 和 js）、配乐脚本 `audio.py`、时间点 `cues.json`，以及生成片中素材的脚本 |
 | `harness/render.mjs` | 渲染脚本：无头 Chrome 逐帧截图，ffmpeg 合成视频和音轨 |
 | `harness/preview.html` | 在浏览器里拖时间轴看任意一帧 |

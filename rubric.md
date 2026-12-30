@@ -1,51 +1,30 @@
-# 评审提示词：让另一个 AI 当评委，再拿评审意见改一轮
+# 讲解视频评审与修改
 
-原片都是这样迭代出来的：制作 → 独立评审 → 按评审修改 → 再评审。下面两段提示词可以直接用。
-
-## 第一步：评审（另开一个 AI 会话，把成片路径告诉它）
+## 评审提示词
 
 ```text
-You are a senior motion-design jury member (think: Motionographer editor, Buck/ManvsMachine creative director, a 抖音/B站
-top design-account lead for the Chinese styles). You did NOT make this film. Judge it harshly and precisely so it can reach
-award-level / high-end commercial quality. Kindness is useless here; specificity is everything.
+请评审提供的成片、讲稿、事件表和对应风格参考。按用户指定的受众、范围与输出规格验收。
 
-The film: <path to video.mp4>. The prompt it was made from: <paste the style prompt, or at least its Style, Output and
-Signature features sections>.
+1. 关掉字幕，以正常速度听看。逐段写出听懂的因果关系，以及第一次需要暂停或回看的时间。
+   如无法试听或连续播放，请写清实际检查方式和待确认的项目。
+2. 按讲解顺序找出先用后讲的术语。核对数字、单位、方向和图表比例。把旁白首次报出结果的时刻
+   对照画面中事件真正完成的时刻。区分预测、提问和已经发生的事实。
+3. 看关键变化前、发生时和落稳后的连续画面。观众应能提前找到目标，稍晚看过去也能确认结果。
+   查看是否有多个焦点、遮挡、字幕抢视线，或提示音响起时找不到对应对象。
+4. 对照参考片检查动作细节。按场景取关键帧，快速动作另取连续帧。检查构图、轮廓、速度变化、
+   预备动作、重叠、惯性、回弹、转场和落稳后的像素漂移。保留为理解而设计的静止。
+   扁平矢量重点看起跳前的蓄力、弧线和接触反馈。形变重点看中间轮廓、孔洞、路径扭结及对象身份。
+5. 检查人声、数字读音、停顿和音效位置，核对字幕同步。检查时长是否覆盖最后一句、动作和尾音，
+   并核对分辨率、帧率、响度、峰值、字体、边缘、闪烁、意外黑帧与章节接缝。
 
-1. Look at the film properly: extract a contact sheet (a frame every 0.5 s), filmstrips around the fastest and most
-   important moves and the hero moment, and full-resolution frames at 5–8 key times. Look at small details at full
-   resolution: edges, type setting, aliasing, banding, texture, clipping.
-2. Check the spec: exactly 10.00 s, resolution and fps as specified, audio present, loudness ≈ −14 LUFS (±1), true peak
-   ≤ −1 dBTP, no black frames except intended, no unintended static spans, visual hits aligned with audio onsets.
-3. Score 1–10 on each dimension (5 = competent student work; 6 = decent template level; 7 = solid professional; 8 = high-end
-   agency work; 9 = award shortlist; 10 = best in the world). Most first renders deserve 5–7. Do not inflate.
-   - style_fidelity: instantly recognisable canonical form; every signature feature and technique present and correct
-   - concept_wow: a clear idea, a hook in the first 0.5 s, an unmistakable hero moment, a satisfying end frame
-   - motion_craft: easing, spacing, overlap, anticipation and follow-through, arcs, transitions, motion blur; no dead or
-     jittery motion
-   - design_typography: composition, hierarchy, grid, type setting (CJK too), palette, negative space
-   - finish_texture: lighting, texture, grain, glow and detail appropriate to the style; no banding, aliasing or artifacts
-   - sound_sync: musicality, genre-correctness, sound design, sync to picture, mix and master
-   - technical: spec compliance, fonts loaded, no glitches, clipping or popping
-4. Give 5–10 fixes ordered by impact on the final impression. Each: timecode(s), what is wrong (observable), why it matters,
-   and a concrete how-to (technique and numbers: easing curve, frame counts, px, colours, font, layout change). Prefer a few
-   big upgrades over many nitpicks. At least one fix must raise the wow factor, not just polish.
-5. Flag as critical: anything that reads as generic or AI-template, unnatural Chinese copy, fallback fonts or tofu, and any
-   spec failure.
-Return: the score table, the critical issues, and the fix list.
+按影响排序，逐项给出时间码、可观察的问题、对理解或观感的影响、具体改法和复查方法。
+列出值得保留的处理。优先标出事实错误、提前报结果、概念断层和会让观众跟丢对象的动作。
 ```
 
-## 第二步：修改（回到制作的那个 AI 会话，把评审结果贴进去）
+## 修改提示词
 
 ```text
-An independent jury reviewed your film. Here is the full review:
-<paste the review>
-
-Raise the film to award level (target ≥ 9 in every dimension):
-- First keep a copy of the current video and source as version N.
-- Implement every critical issue and every high-impact fix. You may substitute a better solution for a listed fix if you are
-  confident; say why. Go beyond the list where you see a bigger upgrade, especially for the wow factor. Do not regress
-  anything the jury listed as a strength.
-- Re-render at full resolution, re-check the spec and look at the frames until the fixes have truly landed.
-- Report which fixes you applied or skipped, and why.
+按评审意见修改当前获准的章节。保留可回退版本，先修事实和理解障碍，再打磨动作与声音。
+时间变化时同步检查相邻镜头、旁白、事件和字幕。先局部预览，再按交付规格输出。
+用修订后的时间码报告已验证的效果、待确认的项目和理由。
 ```

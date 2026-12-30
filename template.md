@@ -1,36 +1,27 @@
-# 写一种新风格的提示词
+# 为讲解视频添加一种动效风格
 
-每份风格提示词都由「通用部分」和「风格专属部分」组成。通用部分（开头的角色设定，以及 How to work / Rules / Craft checklist /
-自评 / Deliver）所有风格都一样，可以直接从任意一份 `prompts/*.md` 里复制。要写一种新风格，只需要填下面四段：
+复制 [扁平矢量](prompts/01-flat-vector.md) 或 [形变动画](prompts/08-morph.md) 中的提示词，替换参考路径和下列段落。保留共用的制作、检查和交付步骤。股票示例可以换成自己的内容。
 
 ```text
 # Style
-<中文风格名 English style name>
+<风格名、可观察的视觉特征、对应的参考片和源码位置>
 
-# Output (fixed)
-- <宽>×<高>, <帧率> fps, exactly 10.000 s, H.264 MP4 with stereo AAC audio (48 kHz), mastered to −14 LUFS integrated,
-  true peak ≤ −1 dBTP. Final file: video.mp4.
+# Output
+<项目要求的画幅、帧率、编码和音频规格。按实际旁白、演示、理解停顿确定总时长。
+若复用 harness/render.mjs，显式设置 window.DEMO.duration 或 --duration。>
 
 # Suggested technical route
-<用什么做最合适：SVG/Canvas/WebGL/Three.js/Blender……以及关键实现手段。>
-(You may choose a better route if it clearly raises quality; say why.)
+<画面载体、动画方法、可参考的具体函数、素材和字体>
 
-# Creative seed
-<「一句话片名」+ 这种风格最经典又最惊艳的读法：
- - 0–X s 发生什么（钩子 → 升级 → 高潮 → 结尾画面），
- - 配色（3–6 个具体色值），字体气质，
- - Sound: 音乐风格 + 关键音效。>
+# Teaching sequence
+<谁在看？他已经知道什么？这一段结束时，能解释哪个现象？>
+<逐步写出旁白、视线落点、发生的动作、确认结果的时刻和转场依据。说明上下镜头如何追踪同一对象。>
 
-You are the director: you may change the concept, copy, story beats and brand names if you find a stronger idea, but the
-result must remain the CANONICAL, instantly-recognisable form of this style and must hit its signature features below.
-
-# Signature features and key techniques (the result is judged against these)
-<这种风格的来源和用途（一两句）>
-视觉特征 <逗号分隔的标志特征>
-关键技法 <可执行的技法，越具体越好：曲线参数、帧数、层结构……每条一行>
+# Signature features and key techniques
+<写出可以逐帧核验的形状、配色、运动曲线、关键姿态、次级动作和收尾方式。>
+<注明参考帧率，划分哪些对象可以挤压形变，哪些数值、刻度和单位需要稳定。>
 ```
 
-写好的关键：
-- **Signature features 要可检验**。写「弹性缓动 overshoot 用 cubic-bezier(0.34,1.56,0.64,1)，错峰 2–4 帧」，而不是「动效要有弹性」。
-- **Creative seed 要有节拍**。按秒写出钩子、升级、高潮和结尾，AI 才不会做成平铺直叙的模板。
-- **品牌名和文案用虚构的**，避免商标问题。
+例如，表达“余量减少”时，先引导观众看到数量条，再让成交的部分离开。接触时更新余量，标签留在原位。把动作时长和停留时长分别调节，给旁白留出空间，同时保留原本利落的动作。
+
+按 [评审标准](rubric.md) 复看。比较不同风格时共用同一条旁白、同一组事件和数据，分别设计动作。

@@ -1,12 +1,10 @@
 <div align="center">
 
-# 15 Motion Design Styles
+# 15 Motion Design Styles for Narrated Explainers
 
-**Fifteen styles, one 10-second film each, all made by Claude Opus 5.5 writing code.**<br>
-**15 种 MG 动态设计风格，每种一支 10 秒成片，全部由 Claude Opus 5.5 写代码做出来。**
+Time each scene to the explanation. Study the original films and their source, then use this fork’s prompts to build a lesson.
 
-Every film comes with its style notes, its full prompt and its complete source.<br>
-每支片都附风格说明、完整提示词和全部源码。
+[03 · Flat Vector](prompts/01-flat-vector.md) · [06 · Shape Morph](prompts/08-morph.md) · [Review](rubric.md) · [Style template](template.md) · [中文说明](README.zh-CN.md)
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20Support%20author-16803C?style=for-the-badge" alt="☕ Support author" height="32"></a>
 
@@ -16,26 +14,23 @@ Every film comes with its style notes, its full prompt and its complete source.<
 
 **English** | [简体中文](README.zh-CN.md)
 
-![films](https://img.shields.io/badge/films-15-ff8a3d) ![length](https://img.shields.io/badge/length-10%20s%20each-555) ![made with](https://img.shields.io/badge/made%20with-Claude%20Opus%205.5-d97757) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-2ea44f)](https://vincentwei1021.github.io/mg-styles-15/) <a href="#wechat-community"><img src="https://img.shields.io/badge/WeChat%20community-07C160?style=flat&amp;logo=wechat&amp;logoColor=white" alt="WeChat community" height="20"></a>
+![films](https://img.shields.io/badge/films-15-ff8a3d) ![made with](https://img.shields.io/badge/made%20with-Claude%20Opus%205.5-d97757) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-2ea44f)](https://vincentwei1021.github.io/mg-styles-15/) <a href="#wechat-community"><img src="https://img.shields.io/badge/WeChat%20community-07C160?style=flat&amp;logo=wechat&amp;logoColor=white" alt="WeChat community" height="20"></a>
 
 </div>
 
 > **中文用户请看这里：[完整中文说明 README.zh-CN.md](README.zh-CN.md)**<br>
 > English readers: keep reading below.
 
-## What it is
+## Using the prompts
 
-Fifteen 10-second motion-design films, one style each, from frame-by-frame cel animation to a 9:16 variety-show edit. Claude Opus 5.5 made every film by writing code from a prompt: the picture, the animation, the music and the sound effects. This repository publishes all of it, so you can watch a style, read how it was made, copy its prompt and make a film of your own.
+1. Choose a **Prompt** link in the table below. The previews link to the [upstream gallery](https://vincentwei1021.github.io/mg-styles-15/), which hosts the reference films and their original prompts. Get the adapted prompts from [this fork](prompts/).
+2. Send the code block with the question, audience, scope, and any existing narration or script. Allow time for viewers to see each result.
+3. To compare Flat Vector and Shape Morph, try the same 400-share order in both prompts. Reuse the voice track and trade data. Compare how the moving discs and the changing contour show the remaining quantity.
+4. When using `harness/render.mjs`, set `window.DEMO.duration` or `--duration` in seconds for each scene and supply the full audio mix. Check clarity and motion with [rubric.md](rubric.md).
 
-- **No image or video generation.** The picture is code: SVG, Canvas, WebGL and Three.js, with Blender for the 3D film. A few films use CC0 or public-domain photos.
-- **The sound is code too.** Each film's `audio.py` synthesises its music and sound effects; the 15 soundtracks draw on 103 recorded instrument samples.
-- **Everything is published.** The film, the style notes, the full prompt and the complete source, for all 15 styles.
+## Reference films and source
 
-## How a film is made
-
-<p align="center"><img src="docs/readme/flow-en.webp" width="100%" alt="How a film is made: one prompt per style, then Claude writes the film as a web page that can draw any moment, headless Chrome renders every frame, audio.py synthesises the music and effects on the same cues, ffmpeg muxes an exact 10-second MP4, and a second AI reviews it with rubric.md for two rounds of revision"></p>
-
-Every film is a web page that draws the frame for any time you give it (`window.renderAt(t)`). The renderer captures each frame in headless Chrome, then ffmpeg joins the frames and the soundtrack. The 3D film is the one exception: Blender renders its picture, and a web page adds the type and grain. Each film went through two rounds of review and revision. Final scores from the AI jury run from 7.57 to 8.21 out of 10.
+[Vincentwei1021’s original project](https://github.com/Vincentwei1021/mg-styles-15) contains 15 reference films coded by Claude Opus 5.5 using SVG, Canvas, WebGL, Three.js or Blender. Each demo’s cue sheet and synthesised soundtrack belong to its reference film. The adapted prompts prioritise narration, visual focus and motion detail.
 
 ## The 15 styles
 
@@ -69,21 +64,7 @@ Click a film to watch it with sound on the page.
 </tr>
 </table>
 
-On the page, each style has its own section: the film, what the style is and how this film was made. Below it, one click opens the full prompt or a browser for every source file. The page switches between English and Chinese.
-
-[![The showcase page: the Frame-by-Frame film next to its style notes, with the prompt open below](docs/screenshot-en.jpg)](https://vincentwei1021.github.io/mg-styles-15/)
-
-## Make a film from a prompt
-
-1. Open an AI assistant that can write code and run commands (for example Claude Code) in an empty folder. The machine needs Node, Chrome and ffmpeg; the suggested route for the 3D style uses Blender.
-2. Open any file in `prompts/` and send the whole prompt block.
-3. To make it your own: only `Creative seed` is a specific story. Replace its story, brand name, copy and colours with yours, or change `Output` to vertical 1080×1920 or another length. Keep `Signature features`: it is what makes the style recognisable at a glance.
-4. To push it further: once the film is done, have a second AI review it with [rubric.md](rubric.md) and paste the review back for another round. The original films went through make → review → revise twice.
-5. To write a new style: fill in the four sections of [template.md](template.md) (output spec, technical route, creative seed, signature features) and copy the shared parts as they are.
-
-To save effort, you can also point the AI at this repository's `harness/render.mjs` for rendering and `lib/audio` for the soundtrack, instead of building both from scratch.
-
-## Run the source
+## Reproduce the reference films
 
 | Needs | For | How |
 |---|---|---|
@@ -112,7 +93,7 @@ python3 -m http.server 8000                    # preview: http://localhost:8000/
 |---|---|
 | `index.html`, `site/` | The showcase page: each style's film, description, prompt and a source browser, in English and Chinese |
 | `videos/` | The 15 films and their cover frames. 8 use the original streams as they are; the other 7 were 37–100 Mb/s, too heavy to stream on the web, and were re-encoded to H.264 under 28 Mb/s |
-| `prompts/` | One complete prompt per style, with instructions (the instructions are in Chinese; the prompts are in English, with Chinese style notes) |
+| `prompts/` | One bilingual explainer prompt per style, with Chinese instructions |
 | `demos/<name>/` | Each film's source: the picture code (`index.html` and JS), the soundtrack script `audio.py`, the timing sheet `cues.json`, and the scripts that generated the film's own assets |
 | `harness/render.mjs` | The renderer: captures every frame in headless Chrome, then muxes video and audio with ffmpeg |
 | `harness/preview.html` | Scrub through any film in the browser |

@@ -81,7 +81,7 @@
           </div>
           <div class="pane" data-pane="prompt" hidden>
             <ol class="steps">${f.steps.map((s, i) => `<li>${L(inline(s), inline(f.steps_en[i]))}</li>`).join('')}</ol>
-            <p class="pnote en">The prompt is shown exactly as it was used. Its style notes are in Chinese; the model reads both languages, so it works as is.</p>
+            <p class="pnote en">This bilingual prompt adapts the reference style for a narrated lesson.</p>
             <pre class="prompt">${promptHTML(f.prompt)}</pre>
           </div>
           <div class="pane" data-pane="code" hidden></div>
